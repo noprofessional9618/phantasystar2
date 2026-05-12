@@ -1,0 +1,426 @@
+EXPERIMENT 
+
+25-3 
+
+
+
+The GRAFFS program of the previous 
+experiment offered a simple example of the way 
+in which the structure of a problem can be 
+represented by data. A more complex example is 
+given by the program called DUNGEON, which 
+you may also load and run. This program follows 
+a popular pattern, but it is not as ambitious as 
+some of its commercial equivalents, because it 
+had to be 'shoehorned' into the 3500 bytes 
+available on the standard VIC. 
+
+When you have played this version of 
+DUNGEON a few times, examine the code 
+carefully and construct your own flow charts. The 
+following information may be useful: 
+
+
+
+1 ) Ground plan of the castle: 
+
+
+
+274 
+
+
+
+PRINCESS' ROOM 
+
+
+
+® 
+
+
+
+TOWER 
+
+
+
+KING'S ROOM 
+
+
+
+GREAT HALL 
+
+
+
+LOO 
+
+
+
+LIBRARY 
+
+
+
+© 
+
+
+
+© 
+
+
+
+KITCHEN 
+
+
+
+U 
+
+
+
+PANTRY 
+
+
+
+© 
+
+
+
+© 
+
+
+
+®n® 
+
+
+
+BATH- I I QUEEN'S 
+ROOM BEDROOM 
+
+
+
+© 
+
+
+
+SMALL HALL 
+
+
+
+U 
+
+
+
+THRONE-ROOM 
+
+
+
+© 
+
+
+
+DUNGEON 
+
+
+
+©n© 
+
+
+
+© 
+
+
+
+MAIN ENTRANCE 
+
+
+
+2) Internal codes: 
+
+Rooms 
+
+Outside 
+
+Small hall 
+
+Throne- room 
+
+Dungeon 
+
+Queen's bedroom 
+
+Bathroom 
+
+Pantry 
+
+Kitchen 
+
+King's room 
+
+Great Hall 
+
+Loo 
+
+Library 
+
+Tower 
+
+Princess's room 
+
+
+
+
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9 
+10 
+
+n 
+
+12 
+13 
+
+
+
+Perils 
+
+Dragon 
+
+Spicier 
+
+Wasps 
+
+Enchantress 
+
+Belly-fish 
+
+
+
+Weapons 
+Sword 1 
+Stave 2 
+Fly-spray 3 
+Magic Potion 4 
+Flamegun 5 
+
+Peril number X con only be overcome with 
+weapon X. 
+
+
+
+Glossary 
+
+n: Number of rooms 
+
+mm$(5,5) : Scripts for fights with each of the five 
+perils. Thus mm$(l ,1 ) to mm$(l ,5) 
+hold the messages for fights with the 
+dragon: 
+"a Dragon" 
+"You fight and" 
+"kill it with your sword" 
+"it kills you" 
+"you both run away!" 
+The battle subroutine (lines 3000 
+onwards) uses these messages to 
+display accounts of the fights. 
+
+w$(5) : The names of the five weapons. 
+
+r$(n(: The names of the rooms in the castle. 
+
+c%(n,4): The way the rooms are connected. For 
+instance, the row c% (2,1 ) to c%(2,4) is 
+5,3,0,1 . This means that the Throne- 
+room (2) is connected to the bathroom 
+(5) going North, the Dungeon (3) going 
+West, and the Small Hall (3) going East. 
+There is no Southward door in the 
+Throne-room. 
+
+di$(4): The names of the four points of the 
+
+compass: North, East, South and West. 
+
+d%(5) : The present positions (as room 
+
+numbers) of the five perils. Thus if 
+d%(2) = 7, this means that the Spider is 
+in the Kitchen! 
+
+I%(3): The weapons the hero has with him. 
+
+w% (5) : The positions of the weapons which the 
+hero has dropped (or hasn't yet picked 
+up). 
+
+p: Position of the Princess (as a room 
+
+number) 
+
+h: Position of the Hero (as a room 
+
+number) 
+
+q: 1 if the Princess is with the Hero. if he 
+
+has not yet found her (or if he has 
+abandoned her). 
+
+
+
+Finally, when you feel you really know how 
+the DUNGEON program works, design and write 
+your own program on the same general lines. 
+
+
+
+Experiment 25.3 Completed 
+
+
+
+u 
+u 
+u 
+u 
+
+
+
+AFTERWORD 
+
+
+
+
+n 
+
+
+
+1 4 
+
+
+
+&gt; i 
+
+
+
+AFTERWORD 
+
+
+
+Congratulations! You've reached the end of 
+the course, and if you have follov^ed it carefully 
+and done all the examples, you have been 
+introduced to almost everything there is to be 
+known about the BASIC language. You have 
+begun to appreciate the immense power of the 
+computer to provide delight, pleasure and useful 
+service to all. You have the skill and knowledge to 
+apply your machine in games, in business, in 
+forecasting, in helping the teacher in the 
+classroom, and in many other areas. In all 
+probdbi I ity, you'd prefer to stop studying and use 
+your expertise in various fascinating and exciting 
+projects you will have dreamed up whilst doing 
+the course. 
+
+BASIC is in many respects an excellent 
+language with which to learn programming, but 
+there is one serious drawback which must be 
+mentioned : it is not standardised. This means that 
+the version of BASIC you'll find on different 
+machines is generally a little different and usually 
+inferior to VIC BASIC. Some BASICs give you a 
+greatly restricted selection of variable names, 
+and many don't allow you to use arrays of strings. 
+The rules about putting several commands on 
+one line are by no means universal, and the 
+arrangements inside PRINT commands can also 
+vary between machines. There are other slight 
+differences too numerous to mention, and PEEK 
+and POKE have totally different results. If you 
+plan to transfer your programs to any other make 
+of machine, find out its limitations before you 
+design your program, for otherwise you will be in 
+serious difficulty. 
+
+You may be glad to hear that this warning 
+doesn't apply to tne Commodore PET, which has 
+a form of BASIC almost identical to the VIC. The 
+ma i n d iff erences a re that the screen RAM sta rts i n 
+a different place (32768) and the screen itself is a 
+different size. There are no facilities for colour 
+drawings or sound; otherwise programs can be 
+transferred between the two machines. You 
+should also be aware that with expansion memory 
+of more than 3K in the VIC, the screen RAM 
+begins at 4096 and colour at 37888. 
+
+
+
+We end with ten 'precepts' of good 
+programming. Oscar Wilde once said: 
+
+"I always pass good advice on to other 
+people; that's the only thing you can do with it." 
+
+It is in this spirit tnat the following advice is 
+offered; take it or not, as you prefer. 
+
+1 ) Aim for perfection. Every part of your 
+program and its documentation should be as 
+good as you can make it. 
+
+2) Design before you build. Decide what your 
+program is going to do before thinking 
+about how to do it. 
+
+3) Be prepared to throw everything away and 
+start again. Don't make the mistake of being 
+in love with what you have already done. 
+Remember that there are lots of ways of 
+solving problems, and the first method you 
+think of is most unlikely to be the best. 
+
+4) Plan and record your scheme for allocating 
+variables. The glossary is a working 
+document which should be in constant use 
+when you write your programs. 
+
+5) Where it matters, choose good algorithms. 
+For instance use a binary chop in preference 
+to a 'straight through' search, or Quicksort 
+rather than a Bubble sort. It doesn't matter — 
+perhaps because the list to be searched or 
+sorted is very short — always use the simplest 
+method you can find. 
+
+6) Pay attention to the User Interface. Where it 
+is appropriate, make sure your programs 
+can be used by anyone without special 
+instruction. 
+
+7) Use other people's work. Never write a 
+subroutine if you can find a trustworthy one 
+in a program library. 
+
+8) Never try anythi.ng difficult or complicated, 
+but break the job down into simple steps. Use 
+subroutines and observe the conventions. 
+
+9) Avoid "clever programming tricks", 
+especially if you don't understand how they 
+work. 
+
+1 0) Always find another person to do the 'final 
+test' of your program. 
+
+
+
+Our journey together through BASIC has 
+ended. Good luck and good programming! 
+
+
+
+Andrew Colin Glasgow, 1982 
